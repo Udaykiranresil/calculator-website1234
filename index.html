@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator Website</title>
+  <style>
+    :root {
+      --bg: #05070f;
+      --bg-2: #0d1117;
+      --surface: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+      --primary: #6c63ff;
+      --primary-glow: rgba(108,99,255,0.35);
+      --accent: #00d4ff;
+      --text: #f0f0f0;
+      --text-muted: #8892a4;
+      --radius: 16px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+    }
+    .glassmorphism {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .primary-button {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 0 24px var(--primary-glow);
+      padding: 12px 24px;
+      border: none;
+      border-radius: var(--radius);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .primary-button:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .cursor-glow {
+      position: absolute;
+      pointer-events: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(var(--primary-glow), transparent);
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+  <nav class="glassmorphism sticky top-0 w-full z-10">
+    <div class="container mx-auto p-4 flex justify-between items-center">
+      <span class="text-lg font-bold">Calculator</span>
+      <button class="lg:hidden" id="hamburger-menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <ul class="hidden lg:flex items-center">
+        <li class="mr-4">
+          <a href="#calculator" class="text-lg font-bold">Calculator</a>
+        </li>
+        <li>
+          <a href="#history" class="text-lg font-bold">History</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+  <div class="cursor-glow" id="cursor-glow"></div>
+  <section id="hero" class="h-screen w-full flex justify-center items-center">
+    <div class="glassmorphism p-12 w-1/2">
+      <h1 class="text-3xl font-bold reveal" style="animation-delay: 0.2s;">Calculator Website</h1>
+      <p class="text-lg reveal" style="animation-delay: 0.4s;">Perform calculations efficiently with our simple and intuitive interface.</p>
+      <button class="primary-button reveal" style="animation-delay: 0.6s;">Get Started</button>
+    </div>
+  </section>
+  <section id="calculator" class="h-screen w-full flex justify-center items-center">
+    <div class="glassmorphism p-12 w-1/2">
+      <h2 class="text-2xl font-bold">Calculator</h2>
+      <div class="flex flex-wrap justify-center">
+        <button class="primary-button m-2">7</button>
+        <button class="primary-button m-2">8</button>
+        <button class="primary-button m-2">9</button>
+        <button class="primary-button m-2">/</button>
+        <button class="primary-button m-2">4</button>
+        <button class="primary-button m-2">5</button>
+        <button class="primary-button m-2">6</button>
+        <button class="primary-button m-2">*</button>
+        <button class="primary-button m-2">1</button>
+        <button class="primary-button m-2">2</button>
+        <button class="primary-button m-2">3</button>
+        <button class="primary-button m-2">-</button>
+        <button class="primary-button m-2">0</button>
+        <button class="primary-button m-2">.</button>
+        <button class="primary-button m-2">=</button>
+        <button class="primary-button m-2">+</button>
+      </div>
+    </div>
+  </section>
+  <section id="history" class="h-screen w-full flex justify-center items-center">
+    <div class="glassmorphism p-12 w-1/2">
+      <h2 class="text-2xl font-bold">History</h2>
+      <ul>
+        <li class="py-2 border-b border-gray-600">2 + 2 = 4</li>
+        <li class="py-2 border-b border-gray-600">5 * 5 = 25</li>
+        <li class="py-2 border-b border-gray-600">10 / 2 = 5</li>
+      </ul>
+    </div>
+  </section>
+  <script>
+    const cursorGlow = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', (e) => {
+      cursorGlow.style.left = `${e.clientX}px`;
+      cursorGlow.style.top = `${e.clientY}px`;
+    });
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    revealElements.forEach((element) => {
+      observer.observe(element);
+    });
+    const hamburgerMenu = document.getElementById('hamburger-menu');
+    hamburgerMenu.addEventListener('click', () => {
+      document.querySelector('nav ul').classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
